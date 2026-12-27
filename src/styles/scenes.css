@@ -1,0 +1,66 @@
+.panel{position:absolute;inset:0;overflow:hidden;background:var(--ink);color:var(--paper);visibility:hidden}
+.ch0{visibility:visible}
+.ch1,.ch2,.ch4,.ch5{background:var(--paper);color:var(--ink)}
+.artboard{position:absolute;inset:var(--margin) var(--gutter)}
+.line,.slot,.letter,.line svg{height:100%;width:100%;position:relative;display:block;min-width:0}
+.line{display:flex;overflow:visible;flex-shrink:0}
+.slot{flex-basis:0}
+.line text{font-family:Press,Impact,sans-serif;fill:currentColor;font-size:100px;font-weight:700;text-rendering:geometricPrecision;font-kerning:none}
+.line svg{overflow:visible}
+.burst{color:var(--signal);display:block}
+.mast,.statement,.bend,.reveal{display:grid;grid-template-rows:1fr 1fr;gap:1.1svh}
+.poster-row,.finish-row{display:flex;align-items:stretch;min-height:0}
+.the{width:33%}.power{width:62%}.row-a{justify-content:space-between}
+.of{width:20%}.words{width:56%}
+.star-space{width:24%;display:grid;place-items:center;position:relative}
+.rotor{width:100%;height:100%;position:absolute;display:grid;place-items:center}
+.rotor svg{width:91%;height:96%;position:absolute}
+.voice-type,.portrait{position:absolute}
+.portrait{right:0;top:0;bottom:0;width:64%;overflow:hidden}
+.portrait img{object-position:53% 49%}
+.voice-type{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));left:0;top:0;bottom:0;width:62%;gap:.8svh;mix-blend-mode:difference;color:white}
+.voice-type .line:nth-child(1){width:73%}
+.voice-type .line:nth-child(2){width:90%}
+.voice-star{position:absolute;bottom:-4%;right:9%;width:20%}
+.flat{transition:opacity .15s}
+.gl-active .flat{opacity:0}
+.gl{position:absolute;inset:0;pointer-events:none;z-index:2}
+.bend{transform:skewX(-5deg) scaleX(.93)}
+.wheelwrap{overflow:hidden;background:var(--signal)}
+.wheel{position:absolute;inset:0;color:var(--ink);container-type:size}
+.wheel .line{position:absolute}
+.turn{left:1.5%;top:2.5%;width:52%;height:95%}
+.it{left:54.5%;width:16%;height:58%;top:2.5%}
+.up{left:71.5%;width:27%;top:2.5%;height:95%}
+.rings{position:absolute;left:54.5%;top:62.5%;height:35%;width:16%}
+.rings i{display:block;position:absolute;border:clamp(2px,.48vw,10px) solid;border-radius:100%}
+.echo-css{transform:rotate(-17deg) scale(.72)}
+.echo-css .line{position:absolute;inset:0;fill:var(--ink);color:var(--ink);-webkit-text-stroke:.32px var(--paper)}
+.copy0{transform:translate(-8%,8%)}
+.copy1{transform:translate(-6%,6%)}
+.copy2{transform:translate(-4%,4%)}
+.copy3{transform:translate(-2%,2%)}
+.copy4{transform:translate(0%,0%)}
+.copy5{transform:translate(2%,-2%)}
+.copy6{transform:translate(4%,-4%)}
+.copy7{transform:translate(6%,-6%)}
+.copy8{transform:translate(8%,-8%)}
+.reveal{background-size:cover;background-position:50% 36%;isolation:isolate}
+.reveal .line{color:white;mix-blend-mode:difference}
+.finish-row:first-child{display:grid;min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:57% 20% 23%}
+.finish-row:first-child>*{min-height:0}
+.blind{display:grid;place-items:center}
+.blind svg{height:42vmin;width:42vmin}
+.finish-row .burst{height:100%;width:85%;justify-self:center}
+.finish-row:last-child .line{width:90%}
+.finish-row i{align-self:flex-end;width:8%;margin-left:2%;aspect-ratio:1;background:var(--signal);border-radius:50%}
+.blind{position:absolute;inset:0;visibility:hidden;pointer-events:none;z-index:4;background:var(--ink)}
+.blind[data-cut="0"],.blind[data-cut="3"],.blind[data-cut="4"]{background:var(--paper)}
+.blind[data-cut="1"]{background:var(--signal)}
+.blind:not([data-cut="0"],[data-cut="5"]) svg{display:none}
+.blind i{position:absolute}
+.blind[data-cut="1"] i{width:22vmin;height:43vmin;background:repeating-linear-gradient(90deg,var(--ink) 0 12%,transparent 12% 17.6%);transform:translateX(calc(var(--sweep) * 120vw)) skewX(-16deg)}
+.blind[data-cut="2"] i{width:35vmin;height:35vmin;background:var(--signal);border-radius:50%;transform:translateY(calc(var(--sweep)*95vh))}
+.blind[data-cut="3"] i{width:45vmin;height:45vmin;border-radius:50%;background:repeating-radial-gradient(circle at center,var(--ink) 0 1vmin,transparent 1vmin 2.25vmin);transform:scale(calc(1 + var(--sweep) * 4))}
+.blind[data-cut="4"] i{inset:var(--margin) var(--gutter);background:center 37% / cover url(../art/look.webp);transform:scale(calc(1.12 - var(--sweep) * .4))}
+

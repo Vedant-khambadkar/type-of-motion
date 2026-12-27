@@ -1,0 +1,7 @@
+node_modules
+dist/
+qa-artifacts
+Type-in-Motion.html
+.env.local
+.DS_Store
+

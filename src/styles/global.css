@@ -1,0 +1,61 @@
+@font-face{font-family:Press;font-weight:300 900;src:url(../art/Press.ttf) format('truetype');font-display:block}
+:root{--paper:#f4f3ee;--ink:#101010;--signal:#ff4325;--gutter:3.7vw;--margin:12.4svh;--mono:"IBM Plex Mono",monospace;--ui:"Segoe UI Variable",Arial,Helvetica,sans-serif;font-family:var(--ui);background:var(--ink);color:var(--paper);scrollbar-width:none;overscroll-behavior:none}
+::-webkit-scrollbar{display:none}
+*{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+button{appearance:none;color:inherit;cursor:pointer;outline-offset:5px;line-height:1.08;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--signal)}
+.track{height:875svh;pointer-events:none}
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--ink);isolation:isolate;user-select:none}
+.hud,.index-top{position:absolute;left:var(--gutter);right:var(--gutter);height:var(--margin);z-index:9;color:#fff;mix-blend-mode:difference;font-size:1rem;letter-spacing:-.034em;font-weight:550;pointer-events:none}
+.hud button,.index-top button{pointer-events:auto;min-height:44px;transition:opacity .25s}
+.hud button:hover{opacity:.7}
+.top{top:0}
+.bottom{bottom:0}
+.brand{letter-spacing:-.063em;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:clamp(1.25rem,1.62vw,2.4rem);gap:10px}
+.brand-icon{width:1.6em;height:auto}
+.hamb{display:grid;gap:5px;width:25px;margin-left:12px}
+.hamb i{display:block;height:2px;background:currentColor;transition:transform .3s;transform-origin:right}
+.index-trigger:hover .hamb i:last-child{transform:scaleX(.65)}
+.right-tools{gap:clamp(30px,3vw,80px)}
+.sound,.play,.scroll-hint{gap:11px}
+.wave{height:24px;display:flex;align-items:center;gap:2px}
+.wave i{background:currentColor;width:2px;transform-origin:center}
+.sound[aria-pressed=true] .wave i{animation:wave .6s ease-in-out infinite alternate}
+@keyframes wave{to{transform:scaleY(.3)}}
+.chapter-status{gap:15px;white-space:nowrap}
+.short-line{width:3.4vw;min-width:28px;height:1px;background:currentColor}
+.counter{font:500 .9rem var(--mono);letter-spacing:-.06em}
+.counter span{opacity:.6}
+.chapter-name{animation:rise .38s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+.scroll-hint{position:absolute;left:50%;translate:-50% 0}
+.mouse{height:25px;width:16px;border:1.6px solid;border-radius:10px;display:flex;justify-content:center}
+.mouse:before{content:"";width:2px;height:5px;margin-top:4px;background:currentColor;animation:scroll 2s ease-in-out infinite}
+@keyframes scroll{0%,15%{opacity:0}35%,60%{opacity:1}85%,100%{opacity:0;transform:translateY(8px)}}
+.restart{display:block;width:14px;height:14px;border-radius:50%;border:2px solid;border-top-color:transparent;transform:rotate(-30deg)}
+.play-icon{height:33px;width:33px;display:grid;place-items:center;border:1.4px solid;border-radius:50%}
+.play-icon i{border-left:9px solid;border-top:5px solid transparent;border-bottom:5px solid transparent;transform:translateX(1px)}
+.paused i{width:8px;height:10px;border-width:0 2px;border-style:solid;transform:none}
+.meter{position:absolute;z-index:10;bottom:0;width:100%;height:3px;pointer-events:none}
+.meter i{display:block;height:100%;background:var(--signal);transform-origin:left;transform:scaleX(0)}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:6;opacity:.095;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.91' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='1' d='M0 0h150v150H0z'/%3E%3C/svg%3E")}
+dialog{position:fixed;inset:0;max-width:none;max-height:none;height:100%;width:100%;background:var(--paper);color:var(--ink);padding:0 var(--gutter);border:none;margin:0}
+dialog::backdrop{background:var(--ink)}
+.index-top{position:static;mix-blend-mode:normal;color:inherit}
+.close span{font:300 30px/1 Arial;vertical-align:-3px;margin-left:9px}
+dialog nav{padding:2svh 0}
+dialog nav>div{border-top:1px solid #aaa}
+dialog nav>div:last-child{border-bottom:1px solid #aaa}
+dialog nav button{display:flex;align-items:center;width:100%;height:11svh;min-height:51px;gap:3vw}
+dialog small{font:500 .9rem var(--mono)}
+dialog nav span{transition:transform .5s cubic-bezier(.2,1,.22,1),font-weight .4s;font:600 min(7.9svh,11vw)/1 Press}
+dialog nav button:hover span{transform:translateX(2vw);font-weight:900}
+dialog nav button:focus-visible{outline-offset:-3px}
+dialog .burst{height:60%;width:auto;margin-left:auto}
+.cursor{position:fixed;pointer-events:none;z-index:12;top:0;left:0;width:12px;height:12px;border-radius:50%;background:#fff;mix-blend-mode:difference;translate:-50% -50%;opacity:0;transition:opacity .18s,width .27s,height .27s}
+.cursor.over{width:44px;height:44px}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){.stage,.hud button{cursor:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cursor{display:none}.track{height:700svh}}
+
